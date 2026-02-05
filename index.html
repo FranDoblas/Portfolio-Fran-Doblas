@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Fran Doblas</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography,aspect-ratio"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#5e19e6',
+                        'background-dark': '#050505',
+                        'surface-dark': '#0e0e12',
+                    },
+                    fontFamily: {
+                        display: ['Space Grotesk', 'sans-serif'],
+                        sans: ['Space Grotesk', 'sans-serif'],
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'spin-slow': 'spin 12s linear infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'nebula': 'nebula 20s ease-in-out infinite alternate',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        nebula: {
+                            '0%': { transform: 'translate(0, 0) scale(1)' },
+                            '100%': { transform: 'translate(10%, 10%) scale(1.1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --mouse-x: 50%;
+            --mouse-y: 50%;
+        }
+        body {
+            background-color: #050505;
+            color: white;
+            overflow-x: hidden;
+            font-family: 'Space Grotesk', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Glassmorphism Refinement */
+        .glass-card {
+            background: rgba(14, 14, 18, 0.4);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(94, 25, 230, 0.2);
+            transform: translateY(-8px);
+            box-shadow: 0 30px 60px -12px rgba(0,0,0,0.8);
+        }
+
+        /* Smooth Nebula Background - Replacing the Grain */
+        .nebula-container {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            overflow: hidden;
+            background: #050505;
+        }
+
+        .nebula-blob {
+            position: absolute;
+            width: 80vw;
+            height: 80vw;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.15;
+            pointer-events: none;
+        }
+
+        .blob-1 {
+            background: radial-gradient(circle, #5e19e6 0%, transparent 70%);
+            top: -20%;
+            left: -10%;
+            animation: nebula 25s ease-in-out infinite alternate;
+        }
+
+        .blob-2 {
+            background: radial-gradient(circle, #3b0764 0%, transparent 70%);
+            bottom: -20%;
+            right: -10%;
+            animation: nebula 30s ease-in-out infinite alternate-reverse;
+        }
+
+        .cursor-glow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: radial-gradient(600px circle at var(--mouse-x) var(--mouse-y), rgba(94, 25, 230, 0.08), transparent 80%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #fff 0%, #a78bfa 50%, #5e19e6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+            animation: textShine 8s linear infinite;
+        }
+
+        @keyframes textShine {
+            to { background-position: 200% center; }
+        }
+
+        .view-transition {
+            animation: fadeIn 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); filter: blur(10px); }
+            to { opacity: 1; transform: translateY(0); filter: blur(0); }
+        }
+
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: #050505; }
+        ::-webkit-scrollbar-thumb { background: #1f1f27; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #5e19e6; }
+    </style>
+
+<link rel="stylesheet" href="/index.css">
+<script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.39.0"
+  }
+}
+</script>
+  <script type="module" crossorigin src="/assets/index-CLD4PUgE.js"></script>
+</head>
+<body>
+    <div id="root"></div>
+    <div class="nebula-container">
+        <div class="nebula-blob blob-1"></div>
+        <div class="nebula-blob blob-2"></div>
+    </div>
+    <div class="cursor-glow" id="glow"></div>
+    <script>
+        document.addEventListener('mousemove', (e) => {
+            const glow = document.getElementById('glow');
+            if (glow) {
+                glow.style.setProperty('--mouse-x', e.clientX + 'px');
+                glow.style.setProperty('--mouse-y', e.clientY + 'px');
+            }
+        });
+    </script>
+</body>
+</html>
